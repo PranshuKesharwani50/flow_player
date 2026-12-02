@@ -36,8 +36,8 @@ class _NativeVideoPlayerState extends State<NativeVideoPlayer>
 
   bool isSettingsVisible = false;
   bool _showControls = true;
-  bool _isDragging = false;
-  double _dragValue = 0;
+  bool isDragging = false;
+  double dragValue = 0;
 
   Timer? _hideTimer;
 
@@ -232,7 +232,7 @@ class _NativeVideoPlayerState extends State<NativeVideoPlayer>
       if (mounted &&
           _showControls &&
           widget.controller.isPlaying.value &&
-          !_isDragging) {
+          !isDragging) {
         _updateAll(() {
           _showControls = false;
           _controlsAnimController.reverse();
