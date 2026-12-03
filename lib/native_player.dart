@@ -5,6 +5,7 @@ import 'dart:math' show max, min;
 
 import 'package:flow_player/colors_class.dart';
 import 'package:flow_player/common_functions.dart';
+import 'package:flow_player/widgets/video_progress_indicator.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -865,54 +866,16 @@ class _NativeVideoPlayerState extends State<NativeVideoPlayer>
                           ],
                         ),
                       ),
-                      // ProgressBar(
-                      //   progress: Duration(
-                      //     milliseconds: _isDragging
-                      //         ? _dragValue.toInt()
-                      //         : widget.controller.position.value,
-                      //   ),
-                      //   total: Duration(
-                      //     milliseconds: widget.controller.duration.value,
-                      //   ),
-                      //   buffered: Duration(
-                      //     milliseconds: widget.controller.buffered.value.clamp(
-                      //       0,
-                      //       widget.controller.duration.value,
-                      //     ),
-                      //   ),
-                      //   timeLabelLocation: TimeLabelLocation.none,
-                      //   onDragStart: _showControls
-                      //       ? (details) {
-                      //           _isDragging = true;
-                      //           _dragValue = widget.controller.position.value
-                      //               .toDouble();
-                      //         }
-                      //       : null,
-                      //   onDragUpdate: _showControls
-                      //       ? (details) {
-                      //           _dragValue =
-                      //               details.timeStamp.inMilliseconds.toDouble();
-                      //           _updateAll(() {});
-                      //         }
-                      //       : null,
-                      //   onDragEnd: _showControls
-                      //       ? () {
-                      //           _isDragging = false;
-                      //           _seekTo(_dragValue.toInt());
-                      //         }
-                      //       : null,
-                      //   onSeek: _showControls
-                      //       ? (duration) {
-                      //           _seekTo(duration.inMilliseconds);
-                      //         }
-                      //       : null,
-                      //   progressBarColor: primaryColor,
-                      //   baseBarColor: Colors.white.withOpacity(0.15),
-                      //   bufferedBarColor: Colors.white54,
-                      //   thumbColor: Colors.white,
-                      //   thumbRadius: 6,
-                      //   barHeight: 3,
-                      // ),
+                      VideoProgressIndicator(
+                        position: widget.controller.position,
+                        duration: widget.controller.duration, 
+                        buffered: widget.controller.duration, 
+                        onSeek: (value) {
+                          if(_showControls){
+                            _seekTo(value);
+                          }
+                        },
+                      )
                     ],
                   ),
                 ),
